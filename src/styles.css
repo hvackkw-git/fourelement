@@ -47,8 +47,8 @@ button { font: inherit; color: inherit; }
 .hud span { color: #dcfce7; font-size: .86rem; }
 .battlefield { position: relative; z-index: 1; height: 42%; display: grid; grid-template-columns: 1fr 52px 1fr; align-items: end; gap: 8px; padding-top: 14px; }
 .army { min-height: 82px; display: grid; align-content: end; justify-items: center; gap: 4px; text-shadow: 0 2px 4px rgba(0,0,0,.35); }
-.army::before { content: '🧍‍♂️ 🧍 🧍‍♀️'; display: block; font-size: clamp(24px, calc(var(--units) * 5px), 44px); letter-spacing: -14px; margin-right: 14px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.25)); }
-.enemy::before { content: '🧟 🧟‍♂️ 🧟‍♀️'; }
+.army::before { content: '민 민 민'; display: block; font-size: clamp(24px, calc(var(--units) * 5px), 44px); letter-spacing: -14px; margin-right: 14px; filter: drop-shadow(0 8px 6px rgba(0,0,0,.25)); }
+.enemy::before { content: '적 적 적'; }
 .army b { font-size: .83rem; }
 .army span { font-weight: 900; font-size: 1.35rem; }
 .clash { align-self: center; text-align: center; font-size: 2rem; animation: pulse .9s infinite alternate; }
