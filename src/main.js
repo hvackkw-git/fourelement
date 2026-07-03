@@ -11,6 +11,15 @@ const ELEMENTS = {
   dust: { name: '먼지', icon: '먼', color: '#c6b99c', glow: 'rgba(198,185,156,.36)', tier: 2, power: 2 },
   stone: { name: '단단한 돌', icon: '돌', color: '#94a3b8', glow: 'rgba(148,163,184,.42)', tier: 3, power: 5 },
   glass: { name: '유리', icon: '유', color: '#7dd3fc', glow: 'rgba(125,211,252,.45)', tier: 3, power: 4 },
+  powder: { name: '작은분말', icon: '분', color: '#e7dcc3', glow: 'rgba(231,220,195,.4)', tier: 3, power: 4 },
+  germ: { name: '병균', icon: '균', color: '#a3e635', glow: 'rgba(163,230,53,.4)', tier: 3, power: 4 },
+  sulfur: { name: '유황', icon: '황', color: '#fde047', glow: 'rgba(253,224,71,.44)', tier: 3, power: 4 },
+  gas: { name: '가스', icon: '가', color: '#86efac', glow: 'rgba(134,239,172,.38)', tier: 3, power: 4 },
+  brick: { name: '벽돌', icon: '벽', color: '#c2410c', glow: 'rgba(194,65,12,.42)', tier: 3, power: 5 },
+  ceramic: { name: '세라믹', icon: '세', color: '#f5e6d3', glow: 'rgba(245,230,211,.42)', tier: 3, power: 5 },
+  concrete: { name: '콘크리트', icon: '콘', color: '#9ca3af', glow: 'rgba(156,163,175,.42)', tier: 3, power: 5 },
+  iron: { name: '철', icon: '철', color: '#cbd5e1', glow: 'rgba(203,213,225,.44)', tier: 3, power: 6 },
+  gunpowder: { name: '화약', icon: '화', color: '#525252', glow: 'rgba(115,115,115,.45)', tier: 3, power: 6 },
   metal: { name: '금속', icon: '금', color: '#d1d5db', glow: 'rgba(209,213,219,.42)', tier: 4, power: 8 },
   weapon: { name: '무기', icon: '무', color: '#facc15', glow: 'rgba(250,204,21,.45)', tier: 5, power: 13 },
 };
@@ -18,7 +27,11 @@ const ELEMENTS = {
 const RECIPES = new Map(Object.entries({
   'fire+water': 'steam', 'air+water': 'fog', 'earth+water': 'mud',
   'air+fire': 'flamewind', 'earth+fire': 'lava', 'air+earth': 'dust',
-  'lava+water': 'stone', 'dust+fire': 'glass', 'fire+stone': 'metal', 'metal+stone': 'weapon',
+  'lava+water': 'stone', 'dust+fire': 'glass',
+  'lava+steam': 'glass', 'dust+steam': 'powder', 'fog+mud': 'germ', 'fog+lava': 'sulfur',
+  'dust+fog': 'gas', 'flamewind+mud': 'brick', 'lava+mud': 'ceramic',
+  'dust+mud': 'concrete', 'flamewind+lava': 'iron', 'dust+flamewind': 'gunpowder',
+  'dust+lava': 'gas', 'fire+stone': 'metal', 'metal+stone': 'weapon',
 }));
 const BASE_IDS = ['fire', 'water', 'air', 'earth'];
 const keyFor = (a, b) => [a, b].sort().join('+');
