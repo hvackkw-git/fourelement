@@ -1,26 +1,30 @@
 const ELEMENTS = {
-  fire: { name: '불', icon: '🔥', color: '#ff5a3d', glow: 'rgba(255,90,61,.42)', tier: 1, power: 1 },
-  water: { name: '물', icon: '💧', color: '#38bdf8', glow: 'rgba(56,189,248,.4)', tier: 1, power: 1 },
-  air: { name: '공기', icon: '🌪️', color: '#d8f3ff', glow: 'rgba(216,243,255,.35)', tier: 1, power: 1 },
-  earth: { name: '흙', icon: '⛰️', color: '#b77945', glow: 'rgba(183,121,69,.4)', tier: 1, power: 1 },
-  lava: { name: '용암', icon: '🌋', color: '#ff7a18', glow: 'rgba(255,122,24,.5)', tier: 2, power: 3 },
-  steam: { name: '증기', icon: '♨️', color: '#c4e8f7', glow: 'rgba(196,232,247,.42)', tier: 2, power: 2 },
-  mud: { name: '진흙', icon: '🟤', color: '#8b5e34', glow: 'rgba(139,94,52,.38)', tier: 2, power: 2 },
-  dust: { name: '먼지', icon: '💨', color: '#c6b99c', glow: 'rgba(198,185,156,.36)', tier: 2, power: 2 },
-  stone: { name: '단단한 돌', icon: '🪨', color: '#94a3b8', glow: 'rgba(148,163,184,.42)', tier: 3, power: 5 },
-  glass: { name: '유리', icon: '🔷', color: '#7dd3fc', glow: 'rgba(125,211,252,.45)', tier: 3, power: 4 },
-  metal: { name: '금속', icon: '⚙️', color: '#d1d5db', glow: 'rgba(209,213,219,.42)', tier: 4, power: 8 },
-  weapon: { name: '무기', icon: '⚔️', color: '#facc15', glow: 'rgba(250,204,21,.45)', tier: 5, power: 13 },
+  fire: { name: '불', icon: '불', color: '#ff5a3d', glow: 'rgba(255,90,61,.42)', tier: 1, power: 1 },
+  water: { name: '물', icon: '물', color: '#38bdf8', glow: 'rgba(56,189,248,.4)', tier: 1, power: 1 },
+  air: { name: '공기', icon: '공', color: '#d8f3ff', glow: 'rgba(216,243,255,.35)', tier: 1, power: 1 },
+  earth: { name: '흙', icon: '흙', color: '#b77945', glow: 'rgba(183,121,69,.4)', tier: 1, power: 1 },
+  lava: { name: '용암', icon: '용', color: '#ff7a18', glow: 'rgba(255,122,24,.5)', tier: 2, power: 3 },
+  steam: { name: '증기', icon: '증', color: '#c4e8f7', glow: 'rgba(196,232,247,.42)', tier: 2, power: 2 },
+  fog: { name: '안개', icon: '안', color: '#dbeafe', glow: 'rgba(219,234,254,.38)', tier: 2, power: 2 },
+  flamewind: { name: '불꽃바람', icon: '불', color: '#fb923c', glow: 'rgba(251,146,60,.44)', tier: 2, power: 3 },
+  mud: { name: '진흙', icon: '진', color: '#8b5e34', glow: 'rgba(139,94,52,.38)', tier: 2, power: 2 },
+  dust: { name: '먼지', icon: '먼', color: '#c6b99c', glow: 'rgba(198,185,156,.36)', tier: 2, power: 2 },
+  stone: { name: '단단한 돌', icon: '돌', color: '#94a3b8', glow: 'rgba(148,163,184,.42)', tier: 3, power: 5 },
+  glass: { name: '유리', icon: '유', color: '#7dd3fc', glow: 'rgba(125,211,252,.45)', tier: 3, power: 4 },
+  metal: { name: '금속', icon: '금', color: '#d1d5db', glow: 'rgba(209,213,219,.42)', tier: 4, power: 8 },
+  weapon: { name: '무기', icon: '무', color: '#facc15', glow: 'rgba(250,204,21,.45)', tier: 5, power: 13 },
 };
 
 const RECIPES = new Map(Object.entries({
-  'earth+fire': 'lava', 'fire+water': 'steam', 'earth+water': 'mud', 'air+earth': 'dust',
+  'fire+water': 'steam', 'air+water': 'fog', 'earth+water': 'mud',
+  'air+fire': 'flamewind', 'earth+fire': 'lava', 'air+earth': 'dust',
   'lava+water': 'stone', 'dust+fire': 'glass', 'fire+stone': 'metal', 'metal+stone': 'weapon',
 }));
 const BASE_IDS = ['fire', 'water', 'air', 'earth'];
 const keyFor = (a, b) => [a, b].sort().join('+');
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const rand = (min, max) => min + Math.random() * (max - min);
+const makeId = () => (globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : `orb-${Date.now()}-${Math.random().toString(16).slice(2)}`);
 
 const app = document.querySelector('#root');
 app.innerHTML = `
@@ -28,11 +32,11 @@ app.innerHTML = `
   <section class="war-panel">
     <div class="sky"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span></div>
     <div class="hud"><strong id="age">부족</strong><span id="morale">사기 50</span></div>
-    <div class="battlefield"><div class="army player" id="playerArmy"><b>내 국민</b><span>12</span></div><div class="clash">⚔️</div><div class="army enemy" id="enemyArmy"><b>이웃 부족</b><span>14</span></div></div>
+    <div class="battlefield"><div class="army player" id="playerArmy"><b>내 국민</b><span>12</span></div><div class="clash">전투</div><div class="army enemy" id="enemyArmy"><b>이웃 부족</b><span>14</span></div></div>
     <div class="log" id="log"></div>
   </section>
   <section class="lab-panel">
-    <div class="lab-title">✨ 원소 핀볼 실험실</div>
+    <div class="lab-title">원소 핀볼 실험실</div>
     <canvas class="lab-canvas" id="lab"></canvas>
     <div class="controls"><div class="palette" id="palette"></div><div class="actions"><button id="addOrb">구슬 추가</button><button id="nudge">벽 튕기기</button><button id="reset">↻ 초기화</button></div></div>
   </section>
@@ -50,7 +54,7 @@ let stats = { army: 12, enemy: 14, age: '부족', morale: 50 };
 let messages = ['세계가 열렸습니다. 아래 실험실에서 원소 구슬을 섞어보세요.'];
 
 function createOrb(type, width, height, x = rand(34, width - 34), y = 28) {
-  return { id: crypto.randomUUID(), type, x, y, vx: rand(-1.8, 1.8), vy: rand(-.5, 1.5), r: 18 + ELEMENTS[type].tier * 1.4 };
+  return { id: makeId(), type, x, y, vx: rand(-1.8, 1.8), vy: rand(-.5, 1.5), r: 18 + ELEMENTS[type].tier * 1.4 };
 }
 function pushLog(msg) { messages = [msg, ...messages].slice(0, 5); renderHud(); }
 function renderHud() {
